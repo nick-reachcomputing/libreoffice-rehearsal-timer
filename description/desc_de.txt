@@ -1,0 +1,12 @@
+Proben-Timer Protokollierung
+
+Diese Erweiterung unterstützt Referenten beim Üben ihrer Präsentationen, indem sie automatisch die auf jeder Folie verbrachte Zeit protokolliert.
+
+Hauptmerkmale:
+- Startet die Bildschirmpräsentation automatisch ab der ersten Folie.
+- Protokolliert Foliennummern und Dauer in einem Objekt namens 'RehearsalTimer' auf einer Folie namens 'RehearsalTimer'.
+- Gibt Daten im TSV-Format aus, um sie einfach in LibreOffice Calc zu kopieren.
+- Löscht vorherige Protokolle automatisch zu Beginn jedes Durchlaufs.
+
+Verwendung:
+1. Klicken Sie auf die Schaltfläche 'Proben-Timer Protokollierung' im Menü Bildschirmpräsentation oder in der Standard-Symbolleiste.

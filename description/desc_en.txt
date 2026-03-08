@@ -1,0 +1,12 @@
+Rehearsal Timing Logger
+
+This extension helps speakers rehearse their presentations by automatically logging the time spent on each slide. 
+
+Key Features:
+- Automatically starts the slideshow from the first slide.
+- Logs slide numbers and durations to a shape named 'RehearsalTimer' on a slide named 'RehearsalTimer' (the 'RehearsalTimer' slide and shape are created if they do not already exist).
+- Outputs data in Tab-Separated Value (TSV) format for easy copy-pasting into LibreOffice Calc.
+- Clears previous logs automatically at the start of each run.
+
+Usage:
+1. Click the 'Start with Rehearsal Timer Logging' button in the Slide Show menu or Standard toolbar.

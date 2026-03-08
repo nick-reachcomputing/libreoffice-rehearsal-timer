@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="Module1" script:language="StarBasic" script:moduleType="normal">REM  *****  BASIC  *****
+
+REM =================================================
+REM Prototype Presentation Rehearsal Timer
+REM Logs the duration of time spent on each slide
+REM to a shape named &apos;RehearsalTimer&apos; shape on a slide named &apos;RehearsalTimer&apos;
+
+REM Developed by Nick at Reach Computing Ltd (2026)
+REM Created in collaboration with Google Gemini AI.
+
+REM Copyright (C) 2026 Reach Computing Ltd
+REM 
+REM This program is free software: you can redistribute it and/or modify it under the
+REM terms of the GNU General Public License as published by the Free Software Foundation,
+REM either version 3 of the License, or (at your option) any later version.
+REM 
+REM This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+REM without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE
+REM See the GNU General Public License for more details.
+REM 
+REM You should have received a copy of the GNU General Public License along with this program.
+REM If not, see &lt;https://www.gnu.org/licenses/&gt;. 
+
+Global oListener As Object
+Global oSlideShowController As Object
+Global oLogBox As Object &apos; This stores our target shape for the whole session
+Global nStartTime As Double &apos;Start time of the presentation run
+Global nSlideStartTime As Double &apos; Start time of the current slide
+Global nSlide As Long&apos; The index of the slide that we&apos;re currently timing
+Global nElapsed As Double &apos;Elapsed Time since the start of the presentation run
+
+Const SLIDE_NAME = &quot;RehearsalTimer&quot;
+Const SHAPE_NAME = &quot;RehearsalTimer&quot;
+
+Sub StartSlideListener
+	&apos; Ensure no old listeners are hanging around
+	On Error Resume Next
+	StopSlideListener
+	On Error GoTo 0
+
+	Dim oDoc As Object : oDoc = ThisComponent
+	Dim oPresentation As Object
+	Dim oDrawPages As Object
+	Dim oSlide As Object
+	Dim insertIndex As Integer
+	Dim i As Integer
+
+	&apos; identify the user interface locale for internationalisation below
+	Dim sLocale As String
+	sLocale = GetLibreOfficeLanguage() &apos; use the helper function defined below
+
+	&apos; Find a slide named SLIDE_NAME or if it doesn&apos;t exist create it
+	oDrawPages = oDoc.getDrawPages()
+	If oDrawPages.hasByName(SLIDE_NAME) Then
+		oSlide = oDrawPages.getByName(SLIDE_NAME) &apos; We found an existing slide
+	Else
+		&apos; find the last visible slide and insert a new slide after that
+		insertIndex = oDrawPages.getCount()
+		For i = insertIndex - 1 To 0 Step -1
+			oSlide = oDrawPages.getByIndex(i)
+			If oSlide.Visible = True Then
+				insertIndex = i&apos; we&apos;ll insert immediately after this slide
+				Exit For
+			End If
+		Next i
+		oSlide = oDrawPages.insertNewByIndex(insertIndex)
+		oSlide.Name = SLIDE_NAME &apos; rename the new slide
+
+		&apos; show a message box to indicate that the new slide has been created
+		Dim sMsgNewSlide As String
+		Select Case Left(sLocale, 2)
+			Case &quot;es&quot; &apos; Spanish
+				sMsgNewSlide = &quot;Se ha creado una nueva diapositiva &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; después de la última diapositiva visible.&quot;
+			Case &quot;fr&quot; &apos; French
+				sMsgNewSlide = &quot;Une nouvelle diapositive &quot; &amp; oSlide.Name &amp; &quot;&apos; a été créée après la dernière diapositive visible.&quot;
+			Case &quot;de&quot; &apos; German
+				sMsgNewSlide = &quot;Eine neue Folie &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; wurde nach der letzten sichtbaren Folie erstellt.&quot;
+			Case &quot;it&quot; &apos; Italian
+				sMsgNewSlide = &quot;Una nuova diapositiva &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; è stata creata dopo l&apos;ultima diapositiva visibile.&quot;
+			Case &quot;pt&quot; &apos; Portuguese
+				sMsgNewSlide = &quot;Um novo diapositivo &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; foi criado após o último diapositivo visível.&quot;
+			Case &quot;nl&quot; &apos; Dutch
+				sMsgNewSlide = &quot;Er is een nieuwe dia &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; aangemaakt na de laatste zichtbare dia.&quot;
+			Case &quot;el&quot; &apos; Greek
+				sMsgNewSlide = &quot;Μια νέα διαφάνεια &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; έχει δημιουργηθεί μετά την τελευταία ορατή διαφάνεια της παρουσίασης.&quot;
+			Case &quot;ja&quot; &apos; Japanese
+				sMsgNewSlide = &quot;プレゼンテーションの最後のスライドの後に、新しいスライド「&quot; &amp; oSlide.Name &amp; &quot;」が作成されました。&quot;
+			Case Else &apos; English
+				sMsgNewSlide = &quot;A new slide &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; has been created after the last visible slide of the presentation.&quot;
+		End Select
+		MsgBox sMsgNewSlide &apos; output the locale-tailored message
+
+	End If
+
+	&apos; Find a shape named SHAPE_NAME, or if it doesn&apos;t exist create it
+	oLogBox = Nothing
+	For i = 0 To oSlide.getCount() - 1
+		If oSlide.getByIndex(i).Name = SHAPE_NAME Then
+			oLogBox = oSlide.getByIndex(i) &apos; We found an existing shape
+			Exit For
+		End If
+	Next i
+	&apos; If NOT found, create a new shape
+	If IsNull(oLogBox) Then
+    	oLogBox = oDoc.createInstance(&quot;com.sun.star.drawing.TextShape&quot;)
+		Dim aSize As New com.sun.star.awt.Size
+		Dim aPos As New com.sun.star.awt.Point
+		aSize.Width = 7000 &apos; 7cm
+		aSize.Height = 13750 &apos; 13.75cm
+		aPos.X = 1000 &apos; 1cm
+		aPos.Y = 1000 &apos; 1cm
+		With oLogBox
+			.Size = aSize
+			.Position = aPos
+			.Name = SHAPE_NAME &apos; Set the Name so it can be found next time
+		End With
+
+ 		oSlide.add(oLogBox) &apos; Add the shape to the slide
+
+		&apos; Prepare tab stop positions for cleaner looking output
+		Dim aTabs(1) As New com.sun.star.style.TabStop
+		aTabs(0).Position = 2000 &apos; 2cm 
+		aTabs(0).Alignment = com.sun.star.style.TabAlign.LEFT   
+		aTabs(1).Position = 4000 &apos; 4cm
+		aTabs(1).Alignment = com.sun.star.style.TabAlign.LEFT
+
+		&apos; use a cursor to select all text and apply tab stops and font size
+		Dim oCursor As Object : oCursor = oLogBox.createTextCursor()
+		oCursor.gotoStart(False)
+		oCursor.gotoEnd(True) &apos; Selects all existing text
+		oCursor.ParaTabStops = aTabs &apos; apply the tab stops
+		oCursor.CharHeight = 8.0 &apos; Apply the font size to the selection
+
+	End If
+
+	&apos; Start the presentation from the FIRST slide 
+	oPresentation = oDoc.getPresentation()
+	oFirstSlide = oDoc.getDrawPages().getByIndex(0)
+	oPresentation.FirstPage = oFirstSlide.getName()
+	oPresentation.start()
+	&apos; Wait for the Controller to exist (it takes a split second to load)
+	Do While IsNull(oPresentation.getController())
+		Wait 100 &apos; Wait 100ms and check again
+	Loop
+
+	&apos; --- RESET LOG CONTENT ---
+	Dim sLogTitle, sSlide, sDur, sElapsed As String
+	sLogTitle = &quot;REHEARSAL LOG: &quot;
+	sSlide = &quot;Slide&quot; : sDur = &quot;Duration&quot; : sElapsed = &quot;Elapsed&quot;
+	Select Case Left(sLocale, 2) &apos; Check the first two characters (e.g., &quot;en&quot;, &quot;el&quot;, &quot;pt&quot;)
+		Case &quot;es&quot; &apos; Spanish
+			sLogTitle = &quot;REGISTRO DE ENSAYO: &quot;
+			sSlide = &quot;Diapositiva&quot; : sDur = &quot;Duración&quot; : sElapsed = &quot;Transcurrido&quot;
+		Case &quot;fr&quot; &apos; French
+			sLogTitle = &quot;CHRONOMÈTRE DE RÉPÉTITION : &quot;
+			sSlide = &quot;Diapositive&quot; : sDur = &quot;Durée&quot; : sElapsed = &quot;Écoulé&quot;
+		Case &quot;de&quot; &apos; German
+			sLogTitle = &quot;PROBEN-PROTOKOLL: &quot;
+			sSlide = &quot;Folie&quot; : sDur = &quot;Dauer&quot; : sElapsed = &quot;Verstrichen&quot;
+		Case &quot;it&quot; &apos; Italian
+			sLogTitle = &quot;REGISTRO PROVE: &quot;
+			sSlide = &quot;Diapositiva&quot; : sDur = &quot;Durata&quot; : sElapsed = &quot;Trascorso&quot;
+		Case &quot;pt&quot; &apos; Portuguese
+			sLogTitle = &quot;REGISTRO DE ENSAIO: &quot;
+			sSlide = &quot;Diapositivo&quot; : sDur = &quot;Duração&quot; : sElapsed = &quot;Decorrido&quot;
+		Case &quot;nl&quot; &apos; Dutch
+			sLogTitle = &quot;REPETITIE LOGBOEK: &quot;
+			sSlide = &quot;Dia&quot; : sDur = &quot;Duur&quot; : sElapsed = &quot;Verstreken&quot;
+		Case &quot;el&quot; &apos; Greek
+			sLogTitle = &quot;ΚΑΤΑΓΡΑΦΗ ΠΡΟΒΑΣ: &quot;
+			sSlide = &quot;Διαφάνεια&quot; : sDur = &quot;Διάρκεια&quot; : sElapsed = &quot;Χρόνος&quot;
+		Case &quot;ja&quot; &apos; Japanese
+			sLogTitle = &quot;リハーサル記録: &quot;
+			sSlide = &quot;スライド&quot; : sDur = &quot;所要時間&quot; : sElapsed = &quot;経過時間&quot;
+		Case Else &apos; Default to English (en)
+			sLogTitle = &quot;REHEARSAL LOG: &quot;
+			sSlide = &quot;Slide&quot; : sDur = &quot;Duration&quot; : sElapsed = &quot;Elapsed&quot;
+	End Select
+	oLogBox.String = sLogTitle &amp; Now &amp; Chr(10) &amp; sSlide &amp; Chr(9) &amp; sDur &amp; Chr(9) &amp; sElapsed
+    
+	&apos; Initialise the timer variables
+	oSlideShowController = oPresentation.getController()
+	nStartTime = Timer &apos; Captured in seconds since midnight
+	nSlideStartTime = nStartTime
+	nElapsed = 0 &apos; Elapsed time
+	&apos; initialise nSlide to the displayed (1..n) index number of the first slide
+	nSlide = oSlideShowController.getCurrentSlideIndex()+1
+
+	&apos; Now that we have a non-Null controller, attach the listener
+	oListener = CreateUnoListener(&quot;MyListener_&quot;, &quot;com.sun.star.presentation.XSlideShowListener&quot;)
+	oSlideShowController.addSlideShowListener(oListener)
+End Sub
+
+&apos; On slide transition start, log the previous slide duration
+Sub MyListener_slideTransitionStarted
+	Dim nNow As Double : nNow = Timer
+	Dim nDuration As Double
+	nDuration = nNow - nSlideStartTime &apos; update the duration for the previous slide
+	nElapsed = nNow - nStartTime &apos; update the elapsed time for the previous slide
+	nSlideStartTime = nNow &apos; Reset for the next slide
+ 
+ 	&apos; Skip any transitions &lt;0.5s (e.g., the very first &quot;transition&quot; which happens during load)
+	If nDuration &lt; 0.5 Then Exit Sub
+
+	&apos; log the details for the previous slide
+	If Not IsNull(oLogBox) Then
+		oLogBox.String = oLogBox.String &amp; Chr(10) &amp; nSlide &amp; Chr(9) &amp; &quot;00:&quot; &amp; Format(nDuration/ 86400, &quot;MM:SS&quot;)  &amp; Chr(9) &amp; &quot;00:&quot; &amp; Format(nElapsed/ 86400, &quot;MM:SS&quot;)
+	End If
+
+	&apos; Safety: check if the controller still exists before asking for the index
+	If IsNull(oSlideShowController) Then Exit Sub
+	&apos; update nSlide to the displayed (1..n) index number of the slide we&apos;ve just transitioned to
+	nSlide = oSlideShowController.getCurrentSlideIndex()+1
+End Sub
+
+&apos; Cleanup
+Sub StopSlideListener
+	If Not IsNull(oSlideShowController) Then
+		oSlideShowController.removeSlideShowListener(oListener)
+		oLogBox = Nothing &apos; Release the object
+	End If
+End Sub
+
+&apos; Stop the slide listener when the slideshow is ended
+Sub MyListener_slideShowEnded
+    StopSlideListener
+End Sub
+
+&apos; Empty required methods
+Sub MyListener_disposing(oEvent) : End Sub
+Sub MyListener_slideTransitionEnded : End Sub
+Sub MyListener_slideAnimationsEnded : End Sub
+Sub MyListener_hyperLinkClicked : End Sub
+
+&apos; Helper function for internationalisation locale detection
+Function GetLibreOfficeLanguage() As String
+	Dim oConfig As Object
+	Dim aProps(0) As New com.sun.star.beans.PropertyValue
+	Dim oSettings As Object
+	oConfig = createUnoService(&quot;com.sun.star.configuration.ConfigurationProvider&quot;)
+	aProps(0).Name = &quot;nodepath&quot;
+	aProps(0).Value = &quot;org.openoffice.Setup/L10N&quot; &apos; get the user-interface language locale
+	oSettings = oConfig.createInstanceWithArguments(&quot;com.sun.star.configuration.ConfigurationAccess&quot;, aProps())
+	GetLibreOfficeLanguage = oSettings.getByName(&quot;ooLocale&quot;)
+End Function
+
+</script:module>

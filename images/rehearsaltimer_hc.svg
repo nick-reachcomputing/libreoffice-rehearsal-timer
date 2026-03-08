@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 32 32"
+   version="1.1"
+   id="svg7"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs7" />
+  <path
+     d="m5 5v16h11.298828a7 7 0 0 1 -.220703-1h-10.078125v-14h19v6.294922a7 7 0 0 1 1 .390625v-7.685547z"
+     fill="#fafafa"
+     id="path1" />
+  <path
+     d="m7 8h17v2h-17z"
+     fill="#c8c6c4"
+     id="path2" />
+  <path
+     d="m3 4h25v1h-25z"
+     fill="#1e8bcd"
+     id="path5" />
+  <g
+     fill="#fafafa"
+     id="g7">
+    <path
+       d="m15 21h1v7h-1z"
+       id="path6" />
+    <path
+       d="m19 28v1h-7v-1z"
+       id="path7" />
+  </g>
+  <g
+     fill="#fafafa"
+     id="g2"
+     transform="matrix(0.46153846,0,0,0.46153846,15.615385,11.615385)">
+    <path
+       d="M 16,3 A 13,13 0 0 0 3,16 13,13 0 0 0 16,29 13,13 0 0 0 29,16 13,13 0 0 0 16,3 Z m 0,1 A 12,12 0 0 1 28,16 12,12 0 0 1 16,28 12,12 0 0 1 4,16 12,12 0 0 1 16,4 Z"
+       id="path1-3" />
+    <rect
+       height="12"
+       ry="0.5"
+       width="1"
+       x="15"
+       y="6"
+       id="rect1" />
+    <rect
+       height="11"
+       ry="0.5"
+       transform="rotate(90)"
+       width="1"
+       x="17"
+       y="-26"
+       id="rect2" />
+  </g>
+</svg>

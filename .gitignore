@@ -1,0 +1,18 @@
+# LibreOffice Lock Files (Created when you open a .odp to test)
+.~lock.*#
+
+# Compiled Extension (Keep the source, not the output)
+*.oxt
+
+# OS-specific hidden files
+.DS_Store
+Thumbs.db
+
+# Temporary/Backup files
+*.tmp
+*.bak
+*~
+
+# IDE or Editor specific (if you use them)
+.vscode/
+.idea/

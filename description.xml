@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006" 
+		xmlns:d="http://openoffice.org/extensions/description/2006" 
+		xmlns:lo="http://libreoffice.org/extensions/description/2011" 
+		xmlns:xlink="http://www.w3.org/1999/xlink">
+
+	<identifier value="uk.co.reachcomputing.RehearsalTimer" />
+	<version value="1.0.0" />
+	<platform value="all" />
+
+	<dependencies>
+		<lo:LibreOffice-minimal-version value="4.0" d:name="LibreOffice 4.0" />
+	</dependencies>
+
+	<publisher>
+		<item xml:lang="en" xlink:href="https://www.reachcomputing.co.uk" title="Reach Computing Ltd" />
+	</publisher>
+
+	<display-name>
+		<name xml:lang="en">Rehearsal Timer Logging</name>
+		<name xml:lang="es">Registro del Temporizador de Ensayo</name>
+		<name xml:lang="fr">Chronomètre de Répétition</name>
+		<name xml:lang="de">Proben-Timer Protokollierung</name>
+		<name xml:lang="it">Registro Timer Prove</name>
+    <name xml:lang="pt">Registro do Temporizador de Ensaio</name>
+		<name xml:lang="nl">Repetitie Timer Logboek</name>
+		<name xml:lang="el">Καταγραφή Χρονομέτρου Πρόβας</name>
+    <name xml:lang="ja">リハーサルタイマーのログ記録</name>
+	</display-name>
+
+	<icon>
+		<default xlink:href="images/rehearsaltimer.svg" />
+		<high-contrast xlink:href="images/rehearsaltimer_hc.svg" />
+	</icon>
+
+	<extension-description>
+		<src xml:lang="en" xlink:href="description/desc_en.txt" />
+		<src xml:lang="es" xlink:href="description/desc_es.txt" />
+		<src xml:lang="fr" xlink:href="description/desc_fr.txt" />
+		<src xml:lang="de" xlink:href="description/desc_de.txt" />
+		<src xml:lang="it" xlink:href="description/desc_it.txt" />
+		<src xml:lang="pt" xlink:href="description/desc_pt.txt" />
+		<src xml:lang="nl" xlink:href="description/desc_nl.txt" />
+		<src xml:lang="el" xlink:href="description/desc_el.txt" />
+		<src xml:lang="ja" xlink:href="description/desc_ja.txt" />
+	</extension-description>
+
+	<registration>
+		<simple-license accept-by="user" default-license-id="ID0" suppress-on-update="true" >
+			<license-text xlink:href="registration/license.txt" lang="en" license-id="ID0" />
+		</simple-license>
+	</registration>
+
+</description>
