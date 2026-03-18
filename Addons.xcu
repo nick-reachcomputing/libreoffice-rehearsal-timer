@@ -18,15 +18,21 @@
 					<node oor:name="ToolBarItems">
 						<node oor:name="N002" oor:op="replace">
 							<prop oor:name="Context" oor:type="xs:string"><value/></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Rehearsal Timer Logging</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="es">Registro del Temporizador de Ensayo</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="fr">Chronomètre de Répétition</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="de">Proben-Timer Protokollierung</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="it">Registro Timer Prove</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="pt">Registro do Temporizador de Ensaio</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="nl">Repetitie Timer Logboek</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="el">Καταγραφή Χρονομέτρου Πρόβας</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="ja">リハーサルタイマーのログ記録</value></prop>
+							<prop oor:name="Title" oor:type="xs:string">
+								<value>Start with Rehearsal Timer Logging</value> <!-- Default (English) -->
+								<value xml:lang="en">Start with Rehearsal Timer Logging</value>
+								<value xml:lang="es">Comenzar con el registro del temporizador de ensayo</value>
+								<value xml:lang="fr">Démarrer avec le chronométrage des répétitions</value>
+								<value xml:lang="de">Mit der Proben-Timer-Protokollierung beginnen</value>
+								<value xml:lang="it">Inizia con il monitoraggio del tempo di prova</value>
+								<value xml:lang="pt">Iniciar com o registro do cronômetro de ensaio</value>
+								<value xml:lang="nl">Beginnen met de repetitie-timer-registratie</value>
+								<value xml:lang="el">Έναρξη με την καταγραφή χρονομέτρου πρόβας</value>
+								<value xml:lang="ja">リハーサルタイマーのログ記録を開始する</value>
+								<value xml:lang="hu">Indítás próbaidőzítő naplózásával</value>
+								<value xml:lang="pl">Rozpocznij z rejestrowaniem czasu prób</value>
+								<value xml:lang="ru">Начать с регистрацией времени репетиции</value>
+							</prop>
 							<prop oor:name="URL" oor:type="xs:string">
 								<value>vnd.sun.star.script:RehearsalTimer.Module1.StartSlideListener?language=Basic&amp;location=application</value>
 							</prop>
@@ -47,15 +53,21 @@
 					<node oor:name="MenuItems">
 						<node oor:name="M002" oor:op="replace">
 							<prop oor:name="Context" oor:type="xs:string"><value/></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Rehearsal Timer Logging</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="es">Registro del Temporizador de Ensayo</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="fr">Chronomètre de Répétition</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="de">Proben-Timer Protokollierung</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="it">Registro Timer Prove</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="pt">Registro do Temporizador de Ensaio</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="nl">Repetitie Timer Logboek</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="el">Καταγραφή Χρονομέτρου Πρόβας</value></prop>
-							<prop oor:name="Title" oor:type="xs:string"><value xml:lang="ja">リハーサルタイマーのログ記録</value></prop>
+							<prop oor:name="Title" oor:type="xs:string">
+								<value>Start with Rehearsal Timer Logging</value> <!-- Default (English) -->
+								<value xml:lang="en">Start with Rehearsal Timer Logging</value>
+								<value xml:lang="es">Comenzar con el registro del temporizador de ensayo</value>
+								<value xml:lang="fr">Démarrer avec le chronométrage des répétitions</value>
+								<value xml:lang="de">Mit der Proben-Timer-Protokollierung beginnen</value>
+								<value xml:lang="it">Inizia con il monitoraggio del tempo di prova</value>
+								<value xml:lang="pt">Iniciar com o registro do cronômetro de ensaio</value>
+								<value xml:lang="nl">Beginnen met de repetitie-timer-registratie</value>
+								<value xml:lang="el">Έναρξη με την καταγραφή χρονομέτρου πρόβας</value>
+								<value xml:lang="ja">リハーサルタイマーのログ記録を開始する</value>
+								<value xml:lang="hu">Indítás próbaidőzítő naplózásával</value>
+								<value xml:lang="pl">Rozpocznij z rejestrowaniem czasu prób</value>
+								<value xml:lang="ru">Начать с регистрацией времени репетиции</value>
+							</prop>
 							<prop oor:name="URL" oor:type="xs:string">
 								<value>vnd.sun.star.script:RehearsalTimer.Module1.StartSlideListener?language=Basic&amp;location=application</value>
 							</prop>

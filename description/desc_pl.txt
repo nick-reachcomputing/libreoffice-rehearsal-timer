@@ -1,0 +1,13 @@
+Rejestrowanie czasu prób
+
+To rozszerzenie pomaga mówcom w próbach prezentacji poprzez automatyczne rejestrowanie czasu spędzonego na każdym slajdzie.
+
+Kluczowe funkcje:
+- Automatycznie uruchamia pokaz slajdów od pierwszego slajdu.
+- Rejestruje numery i czas trwania slajdów w obiekcie o nazwie „RehearsalTimer” na slajdzie o nazwie „RehearsalTimer” (slajd i obiekt zostaną utworzone, jeśli jeszcze nie istnieją).
+- Eksportuje dane w formacie TSV (wartości rozdzielane tabulatorami), co ułatwia kopiowanie i wklejanie do arkusza LibreOffice Calc.
+- Automatycznie czyści poprzednie logi na początku każdego uruchomienia.
+- Opracowano w języku angielskim z tłumaczeniami na hiszpański, portugalski, włoski, francuski, holenderski, niemiecki, grecki, węgierski, polski, rosyjski i japoński.
+
+Sposób użycia:
+- Kliknij przycisk „Rozpocznij z rejestrowaniem czasu prób” w menu Pokaz slajdów lub na pasku narzędzi Standardowy, albo użyj skrótu klawiszowego Ctrl+T / CMD+T.

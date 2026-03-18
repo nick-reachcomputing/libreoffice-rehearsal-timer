@@ -1,12 +1,13 @@
-Registro del Temporizador de Ensayo
+Registro del temporizador de ensayo
 
 Esta extensión ayuda a los ponentes a ensayar sus presentaciones registrando automáticamente el tiempo dedicado a cada diapositiva.
 
-Características clave:
+Características principales:
 - Inicia automáticamente la presentación desde la primera diapositiva.
-- Registra números de diapositiva y duraciones en una forma llamada 'RehearsalTimer' en una diapositiva llamada 'RehearsalTimer'.
-- Genera datos en formato TSV para copiar y pegar fácilmente en LibreOffice Calc.
-- Borra los registros anteriores automáticamente al inicio de cada ejecución.
+- Registra el número y la duración de las diapositivas en una forma llamada 'RehearsalTimer' en una diapositiva llamada 'RehearsalTimer' (la diapositiva και la forma se crean si no existen).
+- Exporta los datos en formato de valores separados por tabuladores (TSV) para copiarlos y pegarlos fácilmente en LibreOffice Calc.
+- Borra automáticamente los registros anteriores al inicio de cada ejecución.
+- Desarrollado en inglés con traducciones al español, portugués, italiano, francés, neerlandés, alemán, griego, húngaro, polaco, ruso y japonés.
 
 Uso:
-1. Haga clic en el botón 'Registro del Temporizador de Ensayo' en el menú Presentación o en la barra de herramientas Estándar.
+- Haga clic en el botón 'Comenzar con el registro del temporizador de ensayo' en el menú Presentación o en la barra de herramientas Estándar, o use el atajo de teclado CTRL+T / CMD+T.

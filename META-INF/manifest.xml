@@ -15,6 +15,9 @@
 	<manifest:file-entry manifest:full-path="description/desc_nl.txt" manifest:media-type="text/plain"/>
 	<manifest:file-entry manifest:full-path="description/desc_el.txt" manifest:media-type="text/plain"/>
 	<manifest:file-entry manifest:full-path="description/desc_ja.txt" manifest:media-type="text/plain"/>
+	<manifest:file-entry manifest:full-path="description/desc_hu.txt" manifest:media-type="text/plain"/>
+	<manifest:file-entry manifest:full-path="description/desc_pl.txt" manifest:media-type="text/plain"/>
+	<manifest:file-entry manifest:full-path="description/desc_ru.txt" manifest:media-type="text/plain"/>
 
 	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.en" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=en"/>
 	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.es" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=es"/>
@@ -25,6 +28,9 @@
 	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.nl" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=nl"/>
 	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.el" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=el"/>
 	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.ja" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=ja"/>
+	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.hu" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=hu"/>
+	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.pl" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=pl"/>
+	<manifest:file-entry manifest:full-path="pkg-description/pkg-description.ru" manifest:media-type="application/vnd.sun.star.package-bundle-description;locale=ru"/>
 
 	<manifest:file-entry manifest:full-path="registration/license.txt" manifest:media-type="application/vnd.sun.star.package-bundle-license"/>
 	<manifest:file-entry manifest:full-path="images/" manifest:media-type="application/vnd.sun.star.package-bundle-folder"/>

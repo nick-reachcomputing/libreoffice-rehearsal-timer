@@ -5,7 +5,7 @@
 		xmlns:xlink="http://www.w3.org/1999/xlink">
 
 	<identifier value="uk.co.reachcomputing.RehearsalTimer" />
-	<version value="1.0.0" />
+	<version value="1.0.1" />
 	<platform value="all" />
 
 	<dependencies>
@@ -16,16 +16,21 @@
 		<item xml:lang="en" xlink:href="https://www.reachcomputing.co.uk" title="Reach Computing Ltd" />
 	</publisher>
 
+	<homepage xlink:href="https://github.com/nick-reachcomputing/libreoffice-rehearsal-timer" />
+
 	<display-name>
 		<name xml:lang="en">Rehearsal Timer Logging</name>
-		<name xml:lang="es">Registro del Temporizador de Ensayo</name>
-		<name xml:lang="fr">Chronomètre de Répétition</name>
-		<name xml:lang="de">Proben-Timer Protokollierung</name>
-		<name xml:lang="it">Registro Timer Prove</name>
-    <name xml:lang="pt">Registro do Temporizador de Ensaio</name>
-		<name xml:lang="nl">Repetitie Timer Logboek</name>
-		<name xml:lang="el">Καταγραφή Χρονομέτρου Πρόβας</name>
+		<name xml:lang="es">Registro del temporizador de ensayo</name>
+		<name xml:lang="fr">Chronométrage des répétitions</name>
+		<name xml:lang="de">Proben-Timer-Protokollierung</name>
+		<name xml:lang="it">Monitoraggio del tempo di prova</name>
+    <name xml:lang="pt">Registro do cronômetro de ensaio</name>
+		<name xml:lang="nl">Repetitie-timer-registratie</name>
+		<name xml:lang="el">Καταγραφή χρονομέτρου πρόβας</name>
     <name xml:lang="ja">リハーサルタイマーのログ記録</name>
+		<name xml:lang="hu">Indítás próbaidőzítő naplózásával</name>
+		<name xml:lang="pl">Rozpocznij z rejestrowaniem czasu prób</name>
+		<name xml:lang="ru">Начать с регистрацией времени репетиции</name>
 	</display-name>
 
 	<icon>
@@ -43,6 +48,9 @@
 		<src xml:lang="nl" xlink:href="description/desc_nl.txt" />
 		<src xml:lang="el" xlink:href="description/desc_el.txt" />
 		<src xml:lang="ja" xlink:href="description/desc_ja.txt" />
+		<src xml:lang="hu" xlink:href="description/desc_hu.txt"/>
+		<src xml:lang="pl" xlink:href="description/desc_pl.txt"/>
+		<src xml:lang="ru" xlink:href="description/desc_ru.txt"/>
 	</extension-description>
 
 	<registration>

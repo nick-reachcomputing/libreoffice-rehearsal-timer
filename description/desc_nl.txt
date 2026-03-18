@@ -1,12 +1,13 @@
-Repetitie Timer Logboek
+Repetitie-timer-registratie
 
-Deze extensie helpt sprekers bij het oefenen van hun presentaties door automatisch de tijd per dia bij te houden.
+Deze extensie helpt sprekers bij het repeteren van hun presentaties door automatisch de tijd per dia te registreren.
 
 Belangrijkste kenmerken:
 - Start de diavoorstelling automatisch vanaf de eerste dia.
-- Logt dianummer en tijdsduur in een vorm genaamd 'RehearsalTimer' op een dia genaamd 'RehearsalTimer'.
-- Uitvoer in TSV-formaat voor eenvoudig kopiëren naar LibreOffice Calc.
-- Verwijdert automatisch eerdere logs bij de start van elke sessie.
+- Registreert dianummers en tijdsduur in een vorm genaamd 'RehearsalTimer' op een dia genaamd 'RehearsalTimer' (deze worden aangemaakt als ze nog niet bestaan).
+- Voert gegevens uit in TSV-indeling (tabgescheiden waarden) voor eenvoudig kopiëren naar LibreOffice Calc.
+- Wast eerdere logs automatisch bij het begin van elke run.
+- Ontwikkeld in het Engels met vertalingen voor Spaans, Portugees, Italiaans, Frans, Nederlands, Duits, Grieks, Hongaars, Pools, Russisch en Japans.
 
 Gebruik:
-1. Klik op de knop 'Repetitie Timer Logboek' in het menu Diavoorstelling of op de standaard werkbalk.
+- Klik op de knop 'Beginnen met de repetitie-timer-registratie' in het menu Diavoorstelling of de werkbalk Standaard, of gebruik de sneltoets CTRL+T / CMD+T.

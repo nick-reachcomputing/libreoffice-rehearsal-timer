@@ -1,12 +1,13 @@
-Registro do Temporizador de Ensaio
+Registro do cronômetro de ensaio
 
-Esta extensão ajuda os palestrantes a ensaiar suas apresentações, registrando automaticamente o tempo gasto em cada diapositivo.
+Esta extensão ajuda os oradores a ensaiar as suas apresentações, registando automaticamente o tempo gasto em cada diapositivo.
 
-Principais Características:
-- Inicia automaticamente a apresentação a partir do primeiro diapositivo.
-- Regista os números e as durações dos diapositivos numa forma chamada 'RehearsalTimer' num diapositivo chamado 'RehearsalTimer'.
-- Exporta dados no formato TSV para facilitar a cópia para o LibreOffice Calc.
+Principais características:
+- Inicia automaticamente a apresentação de slides a partir do primeiro diapositivo.
+- Regista os números e as durações dos diapositivos numa forma chamada 'RehearsalTimer' num diapositivo chamado 'RehearsalTimer' (o diapositivo e a forma são criados se ainda não existirem).
+- Exporta dados no formato TSV (valores separados por tabulações) para copiar e colar facilmente no LibreOffice Calc.
 - Limpa automaticamente os registos anteriores no início de cada execução.
+- Desenvolvido em inglês com traduções para espanhol, português, italiano, francês, holandês, alemão, grego, húngaro, polaco, russo e japonês.
 
 Utilização:
-1. Clique no botão 'Registro do Temporizador de Ensaio' no menu Apresentação de Diapositivos ou na barra de ferramentas Padrão.
+- Clique no botão 'Iniciar com o registro do cronômetro de ensaio' no menu Apresentação de diapositivos ou na barra de ferramentas Padrão, ou utilize o atalho de teclado CTRL+T / CMD+T.

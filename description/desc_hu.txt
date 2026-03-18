@@ -1,0 +1,13 @@
+Próbaidőzítő naplózása
+
+Ez a kiterjesztés az egyes diákon töltött idő automatikus rögzítésével segíti az előadókat a prezentációk gyakorlásában.
+
+Főbb jellemzők:
+- Automatikusan elindítja a diavetítést az első diától.
+- Naplózza a diaszámokat és az időtartamokat egy 'RehearsalTimer' nevű alakzatba egy 'RehearsalTimer' nevű dián (a 'RehearsalTimer' dia és alakzat létrejön, ha még nem létezik).
+- Az adatokat tabulátorral tagolt (TSV) formátumban adja ki, így könnyen másolható és beilleszthető a LibreOffice Calc programba.
+- Minden indításkor automatikusan törli a korábbi naplókat.
+- Angol nyelven fejlesztve, spanyol, portugál, olasz, francia, holland, német, görög, magyar, lengyel, orosz és japán fordítással.
+
+Használat:
+- Kattintson az „Indítás próbaidőzítő naplózásával” gombra a Diavetítés menüben vagy a Standard eszköztáron, vagy használja a Ctrl+T / CMD+T billentyűkombinációt.

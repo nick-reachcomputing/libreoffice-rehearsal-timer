@@ -1,12 +1,13 @@
-Registro Timer Prove
+Monitoraggio del tempo di prova
 
 Questa estensione aiuta i relatori a provare le loro presentazioni registrando automaticamente il tempo trascorso su ogni diapositiva.
 
 Caratteristiche principali:
 - Avvia automaticamente la presentazione dalla prima diapositiva.
-- Registra i numeri e le durate delle diapositive in una forma chiamata 'RehearsalTimer' su una diapositiva chiamata 'RehearsalTimer'.
-- Esporta i dati in formato TSV per un facile copia-incolla in LibreOffice Calc.
-- Cancella automaticamente i registri precedenti all'inizio di ogni sessione.
+- Registra i numeri e la durata delle diapositive in una forma chiamata 'RehearsalTimer' su una diapositiva chiamata 'RehearsalTimer' (la diapositiva e la forma vengono create se non esistono già).
+- Esporta i dati in formato TSV (valori separati da tabulazioni) per un facile copia-incolla in LibreOffice Calc.
+- Cancella automaticamente i registri precedenti all'inizio di ogni esecuzione.
+- Sviluppato in inglese con traduzioni fornite per spagnolo, portoghese, italiano, francese, olandese, tedesco, greco, ungherese, polacco, russo e giapponese.
 
 Utilizzo:
-1. Fare clic sul pulsante 'Registro Timer Prove' nel menu Presentazione o nella barra degli strumenti Standard.
+- Fare clic sul pulsante 'Inizia con il monitoraggio del tempo di prova' nel menu Presentazione o nella barra degli strumenti Standard, oppure utilizzare la scorciatoia da tastiera CTRL+T / CMD+T.

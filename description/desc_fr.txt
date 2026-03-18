@@ -1,12 +1,13 @@
-Chronomètre de Répétition
+Chronométrage des répétitions
 
-Cette extension aide les intervenants à répéter leurs présentations en enregistrant automatiquement le temps passé sur chaque diapositive.
+Cette extension aide les présentateurs à répéter leurs présentations en enregistrant automatiquement le temps passé sur chaque diapositive.
 
 Caractéristiques principales :
-- Lance automatiquement le diaporama à partir de la première diapositive.
-- Enregistre les numéros et durées des diapositives dans une forme nommée 'RehearsalTimer' sur une diapositive 'RehearsalTimer'.
-- Exporte les données au format TSV pour un copier-coller facile dans LibreOffice Calc.
-- Efface automatiquement les anciens journaux au début de chaque session.
+- Démarre automatiquement le diaporama à partir de la première diapositive.
+- Enregistre les numéros et les durées des diapositives dans une forme nommée 'RehearsalTimer' sur une diapositive nommée 'RehearsalTimer' (la diapositive et la forme sont créées si elles n'existent pas déjà).
+- Produit des données au format TSV (valeurs séparées par des tabulations) pour un copier-coller facile dans LibreOffice Calc.
+- Efface automatiquement les journaux précédents au début de chaque exécution.
+- Développé en anglais avec des traductions pour l'espagnol, le portugais, l'italien, le français, le néerlandais, l'allemand, le grec, l'hongrois, le polonais, le russe et le japonais.
 
 Utilisation :
-1. Cliquez sur le bouton 'Chronomètre de Répétition' dans le menu Diaporama ou la barre d'outils Standard.
+- Cliquez sur le bouton 'Démarrer avec le chronométrage des répétitions' dans le menu Diaporama ou la barre d'outils Standard, ou utilisez le raccourci clavier CTRL+T / CMD+T.

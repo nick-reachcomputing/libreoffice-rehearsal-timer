@@ -23,6 +23,9 @@ REM
 REM You should have received a copy of the GNU General Public License along with this program.
 REM If not, see &lt;https://www.gnu.org/licenses/&gt;. 
 
+REM Change history:
+REM v1.0.1: refinement of internationalisation and added hu, pl and ru locales.
+
 Global oListener As Object
 Global oSlideShowController As Object
 Global oLogBox As Object &apos; This stores our target shape for the whole session
@@ -70,28 +73,46 @@ Sub StartSlideListener
 
 		&apos; show a message box to indicate that the new slide has been created
 		Dim sMsgNewSlide As String
+		Dim sMsgTitle As String
 		Select Case Left(sLocale, 2)
 			Case &quot;es&quot; &apos; Spanish
 				sMsgNewSlide = &quot;Se ha creado una nueva diapositiva &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; después de la última diapositiva visible.&quot;
+				sMsgTitle=&quot;Registro del temporizador de ensayo&quot;
 			Case &quot;fr&quot; &apos; French
 				sMsgNewSlide = &quot;Une nouvelle diapositive &quot; &amp; oSlide.Name &amp; &quot;&apos; a été créée après la dernière diapositive visible.&quot;
+				sMsgTitle=&quot;Chronométrage des répétitions&quot;
 			Case &quot;de&quot; &apos; German
 				sMsgNewSlide = &quot;Eine neue Folie &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; wurde nach der letzten sichtbaren Folie erstellt.&quot;
+				sMsgTitle=&quot;Proben-Timer-Protokollierung&quot;
 			Case &quot;it&quot; &apos; Italian
 				sMsgNewSlide = &quot;Una nuova diapositiva &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; è stata creata dopo l&apos;ultima diapositiva visibile.&quot;
+				sMsgTitle=&quot;Monitoraggio del tempo di prova&quot;
 			Case &quot;pt&quot; &apos; Portuguese
 				sMsgNewSlide = &quot;Um novo diapositivo &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; foi criado após o último diapositivo visível.&quot;
+				sMsgTitle=&quot;Registro do cronômetro de ensaio&quot;
 			Case &quot;nl&quot; &apos; Dutch
 				sMsgNewSlide = &quot;Er is een nieuwe dia &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; aangemaakt na de laatste zichtbare dia.&quot;
+				sMsgTitle=&quot;Repetitie-timer-registratie&quot;
 			Case &quot;el&quot; &apos; Greek
 				sMsgNewSlide = &quot;Μια νέα διαφάνεια &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; έχει δημιουργηθεί μετά την τελευταία ορατή διαφάνεια της παρουσίασης.&quot;
+				sMsgTitle=&quot;Καταγραφή χρονομέτρου πρόβας&quot;
 			Case &quot;ja&quot; &apos; Japanese
 				sMsgNewSlide = &quot;プレゼンテーションの最後のスライドの後に、新しいスライド「&quot; &amp; oSlide.Name &amp; &quot;」が作成されました。&quot;
+				sMsgTitle=&quot;リハーサルタイマーのログ記録&quot;
+			Case &quot;hu&quot;: &apos; Hungarian
+				sMsgNewSlide = &quot;Az utolsó látható dia után egy új dia jött létre &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; néven.&quot;
+				sMsgTitle=&quot;&gt;Indítás próbaidőzítő naplózásával&quot;
+			Case &quot;pl&quot;: &apos; Polish
+				sMsgNewSlide = &quot;Nowy slajd &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; został utworzony po ostatnim widocznym slajdzie prezentacji.&quot;
+				sMsgTitle=&quot;&gt;Rozpocznij z rejestrowaniem czasu prób&quot;
+			Case &quot;ru&quot;: &apos; Russian
+				sMsgNewSlide = &quot;Новый слайд &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; был создан после последнего видимого слайда презентации.&quot;
+				sMsgTitle=&quot;Начать с регистрацией времени репетиции&quot;
 			Case Else &apos; English
 				sMsgNewSlide = &quot;A new slide &apos;&quot; &amp; oSlide.Name &amp; &quot;&apos; has been created after the last visible slide of the presentation.&quot;
+				sMsgTitle=&quot;Rehearsal Timer Logging&quot;
 		End Select
-		MsgBox sMsgNewSlide &apos; output the locale-tailored message
-
+		MsgBox sMsgNewSlide, 0, sMsgTitle &apos; output the locale-tailored message
 	End If
 
 	&apos; Find a shape named SHAPE_NAME, or if it doesn&apos;t exist create it
@@ -174,6 +195,15 @@ Sub StartSlideListener
 		Case &quot;ja&quot; &apos; Japanese
 			sLogTitle = &quot;リハーサル記録: &quot;
 			sSlide = &quot;スライド&quot; : sDur = &quot;所要時間&quot; : sElapsed = &quot;経過時間&quot;
+		Case &quot;hu&quot;: &apos; Hungarian
+			sLogTitle = &quot;PRÓBANAPLÓ: &quot;
+			sSlide = &quot;Dia&quot; : sDur = &quot;Időtartam&quot; : sElapsed = &quot;Eltelt idő&quot;
+		Case &quot;pl&quot;: &apos; Polish
+			sLogTitle = &quot;REJESTR PRÓB: &quot;
+			sSlide = &quot;Slajd&quot; : sDur = &quot;Czas trwania&quot; : sElapsed = &quot;Upłynęło&quot;
+		Case &quot;ru&quot;: &apos; Russian
+			sLogTitle = &quot;ЖУРНАЛ РЕПЕТИЦИИ: &quot;
+			sSlide = &quot;Слайд&quot; : sDur = &quot;Длительность&quot; : sElapsed = &quot;Прошедшее время&quot;
 		Case Else &apos; Default to English (en)
 			sLogTitle = &quot;REHEARSAL LOG: &quot;
 			sSlide = &quot;Slide&quot; : sDur = &quot;Duration&quot; : sElapsed = &quot;Elapsed&quot;
@@ -206,7 +236,7 @@ Sub MyListener_slideTransitionStarted
 
 	&apos; log the details for the previous slide
 	If Not IsNull(oLogBox) Then
-		oLogBox.String = oLogBox.String &amp; Chr(10) &amp; nSlide &amp; Chr(9) &amp; &quot;00:&quot; &amp; Format(nDuration/ 86400, &quot;MM:SS&quot;)  &amp; Chr(9) &amp; &quot;00:&quot; &amp; Format(nElapsed/ 86400, &quot;MM:SS&quot;)
+		oLogBox.String = oLogBox.String &amp; Chr(10) &amp; nSlide &amp; Chr(9) &amp; Format(nDuration / 86400, &quot;HH:MM:SS&quot;) &amp; Chr(9) &amp; Format(nElapsed / 86400, &quot;HH:MM:SS&quot;)
 	End If
 
 	&apos; Safety: check if the controller still exists before asking for the index
